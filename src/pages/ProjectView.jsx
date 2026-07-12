@@ -19,9 +19,9 @@ const ProjectView = () => {
   useEffect(() => {
     const getProject = async () => {
       await axios
-        .get(`https://mern-stack-portfolio-backend-mev4.onrender.com/api/v1/project/get/${id}`, {
-          withCredentials: true,
-        })
+        .get( `${import.meta.env.VITE_API_URL}/api/v1/project/get/${id}`
+
+        )
         .then((res) => {
           setTitle(res.data.project.title);
           setDescription(res.data.project.description);

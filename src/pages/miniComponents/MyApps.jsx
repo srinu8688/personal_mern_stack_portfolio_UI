@@ -7,8 +7,7 @@ const MyApps = () => {
   useEffect(() => {
     const getMyApps = async () => {
       const { data } = await axios.get(
-        "https://mern-stack-portfolio-backend-mev4.onrender.com/api/v1/softwareapplication/getall",
-        { withCredentials: true }
+        `${import.meta.env.VITE_API_URL}/api/v1/softwareapplication/getall`,
       );
       setApps(data.softwareApplications);
     };
@@ -23,7 +22,10 @@ const MyApps = () => {
         {apps &&
           apps.map((element) => {
             return (
-              <Card className="h-fit p-7 flex flex-col justify-center items-center gap-3" key={element._id}>
+              <Card
+                className="h-fit p-7 flex flex-col justify-center items-center gap-3"
+                key={element._id}
+              >
                 <img
                   src={element.svg && element.svg.url}
                   alt="skill"

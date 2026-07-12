@@ -10,8 +10,7 @@ const Portfolio = () => {
   useEffect(() => {
     const getMyProjects = async () => {
       const { data } = await axios.get(
-        "https://mern-stack-portfolio-backend-mev4.onrender.com/api/v1/project/getall",
-        { withCredentials: true }
+        `${import.meta.env.VITE_API_URL}/api/v1/project/getall`,
       );
       setProjects(data.projects);
     };

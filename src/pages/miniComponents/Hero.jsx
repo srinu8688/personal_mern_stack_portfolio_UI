@@ -15,11 +15,12 @@ import axios from "axios";
 
 const Hero = () => {
   const [user, setUser] = useState({});
+  //i need to keep this id in .env file and use it here but for now i will keep it here
+  const userId = "692308f602e21630a540a740";
   useEffect(() => {
     const getMyProfile = async () => {
       const { data } = await axios.get(
-        "https://mern-stack-portfolio-backend-mev4.onrender.com/api/v1/user/me",
-        { withCredentials: true }
+        `${import.meta.env.VITE_API_URL}/api/v1/user/portfolio/${import.meta.env.VITE_USER_ID}`,
       );
       setUser(data.user);
     };
@@ -31,12 +32,16 @@ const Hero = () => {
         <span className="bg-green-400 rounded-full h-2 w-2"></span>
         <p>Online</p>
       </div>
-      <h1 className="overflow-x-hidden text-[1.3rem] sm:text-[1.75rem] 
-      md:text-[2.2rem] lg:text-[2.8rem] tracking-[2px] mb-4">
+      <h1
+        className="overflow-x-hidden text-[1.3rem] sm:text-[1.75rem] 
+      md:text-[2.2rem] lg:text-[2.8rem] tracking-[2px] mb-4"
+      >
         Hey, I'm srinu
       </h1>
-      <h1 className="text-tubeLight-effect overflow-x-hidden text-[1.3rem] 
-      sm:text-[1.75rem] md:text-[2.2rem] lg:text-[2.8rem] tracking-[15px]">
+      <h1
+        className="text-tubeLight-effect overflow-x-hidden text-[1.3rem] 
+      sm:text-[1.75rem] md:text-[2.2rem] lg:text-[2.8rem] tracking-[15px]"
+      >
         <Typewriter
           words={["FULLSTACK DEVELOPER", "FREELANCER"]}
           loop={50}
@@ -46,9 +51,11 @@ const Hero = () => {
           delaySpeed={1000}
         />
       </h1>
-      <div className="w-fit px-5 py-2 bg-slate-50 rounded-[20px] flex gap-5 
-      items-center mt-4 md:mt-8 lg:mt-10"> 
-        <Link to={user.linkedInURL} target="_blank">
+      <div
+        className="w-fit px-5 py-2 bg-slate-50 rounded-[20px] flex gap-5 
+      items-center mt-4 md:mt-8 lg:mt-10"
+      >
+        <Link to={user?.linkedInURL} target="_blank">
           <Linkedin className="text-sky-500 w-7 h-7" />
         </Link>
         {/* <Link to={user.linkedInURL} target="_blank">
@@ -68,7 +75,7 @@ const Hero = () => {
         </Link> */}
       </div>
       <div className="mt-4 md:mt-8 lg:mt-10  flex gap-3">
-        <Link to={user.githubURL} target="_blank">
+        <Link to={user?.githubURL} target="_blank">
           <Button className="rounded-[30px] flex items-center gap-2 flex-row">
             <span>
               <Github />
@@ -76,7 +83,7 @@ const Hero = () => {
             <span>Github</span>
           </Button>
         </Link>
-        <Link to={user.resume && user.resume.url} target="_blank">
+        <Link to={user?.resume && user?.resume.url} target="_blank">
           <Button className="rounded-[30px] flex items-center gap-2 flex-row">
             <span>
               <ExternalLink />
